@@ -6,7 +6,10 @@ A browser-based wall-building / territory-capture arcade game: fire walls to sea
 
 ## Play
 
-Open `index.html` in a browser, or serve the folder:
+- **Web:** https://stevencasteel.github.io/bulwark/
+- **itch.io:** https://stevencasteel.itch.io/bulwark
+
+To run it locally, open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000
@@ -77,3 +80,8 @@ js/game.js      state machine, rules, scoring, input, HUD, main loop
 ```
 
 To reskin the game, start with `config.js` (names, colours, stage list) and the `draw*` functions in `render.js`. `window.G` is exposed for poking at state from the console.
+
+## Deploying
+
+- **GitHub Pages** redeploys automatically on every push to `main`.
+- **itch.io:** run `./deploy-itch.sh [version]`. It needs [butler](https://itch.io/docs/butler/) on your PATH and a one-time `butler login`.
