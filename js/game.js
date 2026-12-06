@@ -65,7 +65,7 @@ const G = {
     this.giftsLeft = L.gifts; this.giftT = rand(5, 9); this.coinT = rand(10, 15);
     const hue = levelHue(i);
     this.hue = hue;
-    this.reveal = genReveal(i + 1, hue, !!L.boss);
+    this.reveal = revealFor(i, hue, !!L.boss);
     this.bgLayer = genBackground(hue);
     [this.fillLayer, this.fillCtx] = makeLayer();
     this.shown.fill(0); this.pending = []; this.pops = [];
@@ -887,6 +887,8 @@ function renderTitle(c) {
   const t = G.clock;
   c.save(); c.translate(FIELD_X, FIELD_Y - 40);
   c.drawImage(G.bgLayer, 0, 0, FIELD_W, FIELD_H + 64);
+  const tim = REVEAL_IMAGES[0];
+  if (tim.complete && tim.naturalWidth) { c.globalAlpha = 0.35; c.drawImage(tim, 0, 0, FIELD_W, FIELD_H + 64); c.globalAlpha = 1; }
   c.globalAlpha = 0.55;
   for (const e of G.deco) drawEnemy(c, e, t);
   c.globalAlpha = 1;

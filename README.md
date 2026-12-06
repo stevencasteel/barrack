@@ -2,7 +2,7 @@
 
 A browser-based wall-building / territory-capture arcade game: fire walls to seal off empty space, trap the swarm, and capture 80% of the field to clear each stage. It draws on the 1996 Mac shareware game *Barrack* (Ambrosia Software) and the JezzBall genre, but its names, art, enemies and boss are original. It is meant as a base to grow into your own game.
 
-**Everything is procedural.** There are no image or audio files. Sprites, the hidden landscape paintings each stage reveals, sound effects and music are all generated at runtime with Canvas 2D and WebAudio.
+**Almost everything is procedural.** Sprites, effects, UI, sound effects and music are generated at runtime with Canvas 2D and WebAudio. The only image files are the nine painted backdrops in `assets/` (one per stage) that captured territory reveals. They were made with an image model at 5056×3392 and downscaled to 1536×1024. If one is missing, the game falls back to a procedurally generated landscape for that stage.
 
 ## Play
 
@@ -68,6 +68,7 @@ Pickups drift around the field. Collect one by touching it with a growing wall, 
 
 ```
 index.html      canvas + script tags (no build step, no dependencies)
+assets/         stage1–9.jpg painted reveal backdrops (optional)
 js/config.js    ALL tuning: grid, speeds, enemies, gifts, stage list, palette
 js/audio.js     WebAudio SFX synth + step-sequencer music
 js/world.js     grid + flood fill, tile physics, wall arms, enemies, boss, pickups

@@ -23,6 +23,22 @@ function makeLayer() {
   return [c, g];
 }
 
+// Painted backdrops (generated with an image model, downscaled to 2x field
+// resolution). If a file is missing or fails to load, the procedural painting
+// below is used instead — the game never depends on the assets.
+const REVEAL_IMAGES = Array.from({ length: 9 }, (_, i) => {
+  const im = new Image(); im.src = `assets/stage${i + 1}.jpg`; return im;
+});
+function revealFor(i, hue, boss) {
+  const im = REVEAL_IMAGES[i % REVEAL_IMAGES.length];
+  if (im && im.complete && im.naturalWidth) {
+    const [c, g] = makeLayer();
+    g.drawImage(im, 0, 0, FIELD_W, FIELD_H);
+    return c;
+  }
+  return genReveal(i + 1, hue, boss);
+}
+
 // The picture hidden under the field. Captured cells reveal it.
 function genReveal(seed, hue, boss) {
   const [c, g] = makeLayer();
