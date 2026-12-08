@@ -1,6 +1,6 @@
 'use strict';
 // ─────────────────────────────────────────────────────────────
-//  BULWARK — configuration & level data
+//  BARRACK — configuration & level data
 //  All tuning lives here so the game can be re-skinned/re-balanced
 //  without touching the systems code.
 // ─────────────────────────────────────────────────────────────

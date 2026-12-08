@@ -1,4 +1,4 @@
-# BULWARK
+# BARRACK
 
 A browser-based wall-building / territory-capture arcade game: fire walls to seal off empty space, trap the swarm, and capture 80% of the field to clear each stage. It draws on the 1996 Mac shareware game *Barrack* (Ambrosia Software) and the JezzBall genre, but its names, art, enemies and boss are original. It is meant as a base to grow into your own game.
 
@@ -6,8 +6,8 @@ A browser-based wall-building / territory-capture arcade game: fire walls to sea
 
 ## Play
 
-- **Web:** https://stevencasteel.github.io/bulwark/
-- **itch.io:** https://stevencasteel.itch.io/bulwark
+- **Web:** https://stevencasteel.github.io/barrack/
+- **itch.io:** https://stevencasteel.itch.io/barrack
 
 To run it locally, open `index.html` in a browser, or serve the folder:
 

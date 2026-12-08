@@ -19,8 +19,8 @@ addEventListener('resize', resize); resize();
 
 const Save = {
   data: { best: 0, furthest: 0, endless: false, music: true, sfx: true },
-  load() { try { Object.assign(this.data, JSON.parse(localStorage.getItem('bulwark.save') || '{}')); } catch (e) { } },
-  write() { try { localStorage.setItem('bulwark.save', JSON.stringify(this.data)); } catch (e) { } },
+  load() { try { Object.assign(this.data, JSON.parse((localStorage.getItem('barrack.save') || localStorage.getItem('bulwark.save')) || '{}')); } catch (e) { } },
+  write() { try { localStorage.setItem('barrack.save', JSON.stringify(this.data)); } catch (e) { } },
 };
 Save.load();
 Sound.sfxOn = Save.data.sfx; Sound.musicOn = Save.data.music;
@@ -895,7 +895,7 @@ function renderTitle(c) {
   c.restore();
   dim(c, 0.35);
   // logo
-  const word = 'BULWARK';
+  const word = 'BARRACK';
   c.save();
   c.font = `900 84px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
   const total = c.measureText(word).width;
